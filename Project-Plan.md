@@ -5,7 +5,6 @@ In this project I will recreate the results from the study _"The draft genome of
 
 
 ## Overview
-
 ###Goals 
 
 * To Draft genome assembly and annotation of the Durio zibethinus Musang King cultivar
@@ -20,9 +19,7 @@ Durio zibethinus cultivars.
 ## Analyses workflow
 
 ### The following analyses will be performed:
-* Preprocessing of the illumina short reads, which includes quality control and trimming
-*
-flowchart
+![analysis flow chart](https://github.com/JuliaAncker/genomanalysis/assets/115481324/d5a16121-5943-4425-bc13-c8812a4851b0)
 
 
 ## Time frame
