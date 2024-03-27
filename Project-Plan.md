@@ -19,7 +19,10 @@ Durio zibethinus cultivars.
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9ecd7afc-9503-4fb2-a80f-1a285709f7f8)
 
 ## Data management
-The data that will be used in this project is raw data from ... from a single chromosome of the Durio zibethinus Musang King cultivar.
+The data that will be used in this project is raw data from ... from a single chromosome of the Durio zibethinus Musang King cultivar. The data is in form of long read wgs from pac-bio, short read wgs from illumina and short read RNA from illumina. 
+
+[Metadata.csv](https://github.com/JuliaAncker/genomanalysis/files/14773982/Metadata.csv)
+
 ### Data sample
 
 ### Data type 
