@@ -4,15 +4,16 @@ In this project I will recreate the results from the study _"The draft genome of
 
 ## Goals
 
-* To Draft genome assembly and annotation of the Durio zibethinus Musang King cultivar
-using PacBio reads corrected with Illumina reads.
-* Transcriptomics and differential expression of different plant organs from two different
+* To Draft genome assembly and annotation of the Durio zibethinus by
+using PacBio long reads complemented with Illumina short reads.
+* To assemble the transcriptome by using Illumina short reads of RNA-seq.
+* To calculate differential expression of different plant organs from two different
 Durio zibethinus cultivars.
+*To identify genes responsible for the unique odor of the Durio zibethinus by analyzing differential expressions. 
 
 ## Analyses workflow
 
-### The following analyses will be performed:
-![analysis flow chart](https://github.com/JuliaAncker/genomanalysis/assets/115481324/d5a16121-5943-4425-bc13-c8812a4851b0)
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/12be0faa-309a-4f32-9ea1-73a45d4392be)
 
 ## Time frame
 
