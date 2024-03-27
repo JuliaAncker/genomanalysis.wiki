@@ -24,6 +24,7 @@ Durio zibethinus cultivars.
 
 ## Time frame
 
+[Project plan time management - Blad1.pdf](https://github.com/JuliaAncker/genomanalysis/files/14773064/Project.plan.time.management.-.Blad1.pdf)
 
 ## Data storage
 
