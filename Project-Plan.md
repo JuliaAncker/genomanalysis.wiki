@@ -36,4 +36,5 @@ The raw data is 178.75 gigabytes and will be stored in a separate folder in my d
 
 All files will be organized as seen below. The files will be numbered and named consistently. Data files will be named after sample number and 
 
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/69874264-f7c9-4b0f-b361-f7a7644573e8)
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/b6a49ab1-5be4-4b0a-a32a-932a0a61b845)
+
