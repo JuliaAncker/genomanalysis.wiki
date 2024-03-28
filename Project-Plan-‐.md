@@ -1,7 +1,6 @@
-# Project plan - Genom analysis
+# Project plan - Genom analysis; The draft genome of tropical fruit durian
 
-In this project I will recreate the results from the study _"The draft genome of tropical fruit durian"_ in which researchers attempted the first complete annotation and sequencing of the genome of the durian fruit (_Durio zibethinus_). The durian fruit is unique because of its sulfur and onion like odor. The study used pac-bio to generate long reads and illumina to generate short reads that were used to check... The genome was then annotated using ... RNA-seq data was also mapped to the genome to look for gene regions. To find genes responsible for the unique odor gene expressions were compared with genes from coffee and cotton, as well as genes from the durian stem and leaves. 
-
+In this project I will recreate the results from the study _"The draft genome of tropical fruit durian"_ in which researchers attempted the first complete annotation and sequencing of the genome of the durian fruit (_Durio zibethinus_). The durian fruit is unique because of its sulfur and onion like odor. In this project I will use pac-bio to generated long reads WGS to assemble the genome and illumina generated short read WGS to correct the assembly. The genome will then be annotated and illumina generetad RNA-seq will be used to map the genome for gene regions. Differential expression analysis will be performed to find genes responsible for the unique odor of the fruit. 
 ## Goals
 
 * To Draft genome assembly and annotation of the Durio zibethinus by
@@ -20,7 +19,8 @@ Durio zibethinus cultivars.
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9ecd7afc-9503-4fb2-a80f-1a285709f7f8)
 
 ## Data management
-The data that will be used in this project is raw data from ... from a single chromosome of the Durio zibethinus. The data is in form of long read wgs from pac-bio, short read wgs from illumina and short read RNA-seq from illumina. 
+
+The data that will be used in this project is raw data from generated in the study _"The draft genome of tropical fruit durian"_. I will not use all the draw data available, but only data from a single scaffold. The data is in form of long read wgs from pac-bio, short read wgs from illumina and short read RNA-seq from illumina. 
 
 ### Data sample and type
 
@@ -34,7 +34,7 @@ The raw data is 178.75 gigabytes and will be stored in a separate folder in my d
 
 ### Data Organization
 
-All files will be organized as seen below. The files will be numbered and named consistently. Data files will be named after sample number and 
+All files will be organized as seen below
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/b6a49ab1-5be4-4b0a-a32a-932a0a61b845)
 
