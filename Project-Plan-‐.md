@@ -12,11 +12,13 @@ Durio zibethinus cultivars.
 
 ## Analyses workflow
 
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/cd82ecf5-c066-468d-a375-2f8288142781)
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/c7cc9275-cfc6-4dd3-bd94-d23ff522486c)
+
 
 ## Time frame
 
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9ecd7afc-9503-4fb2-a80f-1a285709f7f8)
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/d5d949e2-0cb6-42a2-b936-6fceba9a36f6)
+
 
 ## Data management
 
@@ -30,7 +32,7 @@ There are 14 samples in the data, 12 RNA-seq samples and 2 WGS samples with one 
 
 ### Data storage
 
-The raw data is 178.75 gigabytes and will be stored in a separate folder in my directory. However when performing the analysis more data will be accumulated to the total size of the data is not yet known. The directories will be cleaned after every analysis step to ensure that no unnecessary data is saved and filled up the storage. 
+The raw data is 178.75 gigabytes and will not be stored in my home directory as it would take up to much storage space. Instead there will be softlinks to the data. However when performing the analysis more data will be accumulated to the total size of the data is not yet known. The directories will be cleaned after every analysis step to ensure that no unnecessary data is saved and filled up the storage. 
 
 ### Data Organization
 
