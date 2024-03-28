@@ -12,7 +12,7 @@ Durio zibethinus cultivars.
 
 ## Analyses workflow
 
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/12be0faa-309a-4f32-9ea1-73a45d4392be)
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/cd82ecf5-c066-468d-a375-2f8288142781)
 
 ## Time frame
 
