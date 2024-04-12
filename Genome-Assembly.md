@@ -1,5 +1,14 @@
-## Pac-bio assembly - FLYE 
+## Pac-bio Assembly - FLYE 
 
-Pacb-bio assembly job was started with the flye software. See script 
+Pacb-bio assembly job was run with the FLYE software. The input was the WGS Pac Bio long-reads. Output was a fasta file with the assembled genome. The job ran for ""  
 
-## Pac-bio assembly - FLYE 
+## Illumina Mapping - BWA
+
+Illumina mapping was done with BWA. The illumina short reads were 2 paired reads and both the forward and reverse read were mapped against the genome assembly generated from FLYE. The output was 
+
+## Assembly Correction - Pilon
+
+## Assembly Quality Controll - QUAST 
+
+## Assembly Finetuning - RepeatMasker
+
