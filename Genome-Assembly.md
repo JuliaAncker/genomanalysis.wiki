@@ -84,11 +84,23 @@ QUAST produces 10 output files with one being a report.html file which showed th
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/24c0bfb2-7b11-4185-ae07-302400526fbc)
 
-From this table it can be seen that the assembly is made up of a total number of 485 contigs. In general a mark of a good assembly is a low amount of contigs. In this case it is known that the data from the long and short reads come from only one single chromosome so the ideal assembly would be one long coherent molecule. However a lot of contigs does not necessarily mean a bad assembly as most of the basepairs of the assembly can belong to a few contigs and then the rest can be split up into a lot of small ones which do not really matter. This can be further evalutated with the N50 and the L50. The N50 value is the length of the contig where all contigs larger together make up 50 % of the genome. A large N50 value means that the contigs are generally large. The L50 value is the smallest number of contigs that together make upp 50% of the genome. So a good assembly has a large N50 value and a small L50 value. From the statistics shown here it can be seen that out of the 485 contigt half of the length of the entire genome is made up of the largest 11 contigs and the smallest contig out of those 11 is 547 508 base pairs. This means that the pieces of the genome is quite large despite having a lot of contigs. 
+From this table it can be seen that the assembly is made up of a total number of 485 contigs. In general a mark of a good assembly is a low amount of contigs. In this case it is known that the data from the long and short reads come from only one single chromosome so the ideal assembly would be one long coherent molecule. However a lot of contigs does not necessarily mean a bad assembly as most of the basepairs of the assembly can belong to a few contigs and then the rest can be split up into a lot of small ones which do not really matter. This can be further evalutated with the N50 and the L50. The N50 value is the length of the contig where all contigs larger together make up 50 % of the genome. A large N50 value means that the contigs are generally large. The L50 value is the smallest number of contigs that together make upp 50% of the genome. So a good assembly has a large N50 value and a small L50 value. From the statistics shown here it can be seen that out of the 485 contigs half of the length of the entire genome is made up of the largest 11 contigs and the smallest contig out of those 11 is 547 508 base pairs long. This means that the pieces of the genome is quite large despite having a lot of contigs. 
  
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/f6cb09c0-3ded-4ffc-bc87-163391b36259)
 
-This plot shows the cumulative length of all the contigs starting with the largest contig (contig 1) and adding upp to the smallest contig (contig 485). 
+This plot shows the cumulative length of all the contigs starting with the largest contig (contig 1) and adding upp to the smallest contig (contig 485). The plot shows a rapid increase of cumulative length in the beginning and then flattens out, this also suggests that most of the genome can be found in the first few contigs of the genome which strengthens the indication that this is a good assembly. 
 
 ## Assembly Finetuning - RepeatMasker
 
+Repeat masker is used to mask repeat regions in the assembly. It does so by replacing them with N. This is done to ...
+Repeat masking was done using RepeatMasker version 4.1.5 and taking the pilon.assembly.fasta as the input file. 
+
+**Command**
+
+RepeatMasker -pa 4 -dir "$output_dir" "$pilon_assembly"
+
+**Flags**
+
+--pa: How many cores are being used
+
+Repeat masker produces 5 output files with one being a masker version of the assembly input file. This file will be used for the annotation. 
