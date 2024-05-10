@@ -54,10 +54,33 @@ The sorted and indexed bam file was the file that was then used for continuous s
 
 ## Assembly Correction - Pilon
 
-The de novo assembly done with FLYE was then corrected with the mapped illumina reads using Pilon version 
+The de novo assembly done with FLYE was then corrected with the mapped illumina reads using Pilon version 1.24. Long reads are usually less accurate then short reads but short reads can be harder to assemble together to a full genome, that's why it is beneficial to use both. In the previous steps the genome have been assembled using the long reads and now it will be corrected with the more accurate mapped short reads. The input for Pilon is the indexed assembly.fasta file and the mapped, indexed and sorted bam file produced by bwa.
 
+**Command**
+
+java -Xmx16G -jar "$PILON_HOME/pilon.jar" --genome "$path_genome" --frags "$path_bwa_bam" --output /home/juliaa/genomanalys/Data/Assembly/genome_assembly/pilon_assembly --changes
+
+**Flags**
+
+--genome: Path to the assembly 
+--frags: Path to the bam file
+--changes: Produces a file with the changes made to the assembly. This could be good to have as a security to look at further down the line in case something goes wrong and debugging needs to be done.
+
+The Pilon command produces two output files pilon.assembly.fasta which is the new corrected assembly that will be used in the next steps and the .changes file that contains the changes made. 
 
 ## Assembly Quality Controll - QUAST 
+
+Quality controll is an important step to make sure that everything so far has been don correctly and that the assembly that is going to be used for continuous analysis is good. The assembly quality controll was done using QUAST version . The input file is the pilot.assembly.fasta file. QUAST can be run with a reference genome to compare against but this was not used.
+
+**Command**
+
+quast.py $pilon_assembly -o $output_dir
+
+**Flags**
+
+No additional flags were used. 
+
+QUAST produces 10 output files with one being a report.html file which showed the result of the quality controll. 
 
 ## Assembly Finetuning - RepeatMasker
 
