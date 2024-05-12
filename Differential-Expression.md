@@ -2,12 +2,41 @@ A differential expression was performed to compare gene expression in the differ
 
 ## Counts with Htseq
 
-The counts for the rna seq files were done with htseq version
+The counts for the rna seq files were done with htseq version 2.0.2. Htseq takes the mapped rna seq bam files from STAR as well as the genemark.gtf from braker and counts the amount of times that that gene is expressed in the specific sample. This code was run 8 times in a loop to create one counts file for each sample. 
+
+**Command**
+
+htseq-count -f bam -s no "$bamfile" "$genemark_file" > "$output_file"
+
+**Flags**
+
+-f specifies the type of input file
+
+-s specifies that that the input file is not stranded 
+
+The output from htseq is a text files with the gene counts for each sample. 
 
 ## Differential expression Deseq
 
-## Volcano plot
+The differential expression was run twice using Deseq2. The first time it was run with only the samples with aril tissue and the design was specified as cultivar to compare the gene expression in the Musang King and Monthong cultivars. The second time it was run with only the Musang King samples comparing tissue to compare the gene expression in the root, leaf, stem and aril tissue. 
 
+**Command 1 comparing cultivars**
+
+dds <- DESeqDataSetFromMatrix(countData = count_matrix,
+                              colData = metadata,
+                              design = ~ Cultivar)
+dds <- DESeq(dds)
+res <- results(dds)
+
+**Command 2 comparing tissues**
+
+dds <- DESeqDataSetFromMatrix(countData = count_matrix,
+                              colData = metadata,
+                              design = ~ tissue)
+dds <- DESeq(dds)
+res <- results(dds)
+
+## Volcano plon
 ### Comparing Cultivars
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/1432813f-13ce-4b85-b474-533ac4d01edf)
