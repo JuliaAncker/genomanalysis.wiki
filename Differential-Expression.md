@@ -2,7 +2,7 @@ A differential expression was performed to compare gene expression in the differ
 
 ## Counts with Htseq
 
-The 
+The counts for the rna seq files were done with htseq version
 
 ## Differential expression Deseq
 
