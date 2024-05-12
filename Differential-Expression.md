@@ -18,7 +18,7 @@ The output from htseq is a text files with the gene counts for each sample.
 
 ## Differential expression Deseq
 
-The differential expression was run twice using Deseq2. The first time it was run with only the samples with aril tissue and the design was specified as cultivar to compare the gene expression in the Musang King and Monthong cultivars. The second time it was run with only the Musang King samples comparing tissue to compare the gene expression in the root, leaf, stem and aril tissue. 
+The differential expression was run twice using Deseq2. The first time it was run with only the samples with aril tissue and the design was specified as cultivar to compare the gene expression in the Musang King and Monthong cultivars. The second time it was run with only the Musang King samples comparing tissue to compare the gene expression in the root, leaf, stem and aril tissue. The differential expression finds genes that up and down regulated by calculating the log2 fold changes when comparing the gene counts from the different files. It also calculates a p-value that is used for statistical importance. This means how likely is it that it this difference in expression will be found randomly. When comparing the cultivars the Monthong cultivar was compared against the Musang King cultivar and when comparing the tissue the root, stem and leaf tissues were compared against the aril tissue.  
 
 **Command 1 comparing cultivars**
 
@@ -36,17 +36,27 @@ dds <- DESeqDataSetFromMatrix(countData = count_matrix,
 dds <- DESeq(dds)
 res <- results(dds)
 
+The differential expression finds genes that up and down regulated between the two cultivarsThe result matrix was used to create volcano plot and heath map for both comparisons. 
+
 ## Volcano plon
+
+For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1. This means that all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. 
+
 ### Comparing Cultivars
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/1432813f-13ce-4b85-b474-533ac4d01edf)
+
+This figure shows the volcano plot of the down and up regulated genes when comparing the Monthong cultivar against the Musang King cultivar.
 
 ### Comparing tissue 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/ac0545ee-8903-4d6a-9583-150a7910cce1)
 
+This figure shows the volcano plot of the down and up regulated genes when comparing the root, stem and leaf tissue against the aril  tissue.
 
 ## Heatmap 
+
+For the heatmap the most significant genes were chosen, and the counts for each sample for that gene was shown as a color. 
 
 ### Comparing Cultivars 
 
@@ -58,5 +68,7 @@ res <- results(dds)
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9154bbc8-7e06-4a52-8dfb-37d5ede1abb4)
 
 ## PCA
+
+The PCA was done as a dimensionality reduction to be able to compare all 8 samples and see which are closest to each other in gene expression. As the annotation predicted around 4000 genes it would be difficult to visualize 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/20e185e6-f928-43cf-bccb-39370d363d22)
