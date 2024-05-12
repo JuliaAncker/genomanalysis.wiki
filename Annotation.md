@@ -21,7 +21,7 @@ star --runThreadN 8 --runMode genomeGenerate --genomeDir $output_index --genomeF
 
 ### STAR Mapping
 
-For the mapping of the RNA seq data the STAR index file was used as well as all both the forward and reverse reads of each sample. The command was run 8 times in a for loop one time with each sample and produces a sam file of the sample mapped to the genome. 
+For the mapping of the RNA seq data the STAR index file was used as well as all both the forward and reverse reads of each sample. The command was run 8 times in a for loop one time with each sample and produces a sam file of the sample mapped to the genome. The files are mapped individually as it will be important for the differential expression to have the separated mappings of each sample. 
 
 **Command**
 
@@ -56,4 +56,27 @@ braker.pl \
 
 **Flags**
 
+   --genome specifies the path to the genome
+   --bam specifies the path to all mapped rna seqs
+   --species specifies the species
+   --softmasking specifies that the genome is masked
+   --useexisting specifies that we use existing species (?)
+   --cores specifies number of cores
+   --workingdir path to output directory
+
+Braker produces a probabilities file and uses this to predict the gene regions in the genom. It also produces a file called gene mark.gtf that contains all of the genes in the genome. 
+
 ## Functional Annotation Eggnogmapper
+
+Eggnogmapper is used to perform a functional annotation on the genome. The annotation from broker produces coding regions in the genome ad then the functional annotation from eggnogmapper provides the function and organell of the genes. The input for eggnog mapper is the masked genome assembly as well as the gene mark file produced by braker that contains all the genes. The genemarkfile is in gtf format and needed to be converted into a .faa file this was done using gffread. 
+
+**Command**
+gffread $genemark -g $ref_genome -y ${output_dir}/predicted_proteins.faa
+emapper.py -i ${output_dir}/predicted_proteins.faa -o ${output_dir}/emapper1 --override
+
+**Flags
+-I path to input
+-o path to output directory
+-- override 
+
+Eggnogmapper produces a file with a list of all genes as well as there K0 ids, GO ids, COG ids as well as the eggnog mapper ids. 
