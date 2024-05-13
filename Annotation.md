@@ -41,7 +41,7 @@ The output from this command was a sam file for each sample mapped to the genome
 
 ## Annotation BRAKER
 
-The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped samples from STAR. 
+The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped RNA seq samples from STAR. 
 
 **Command** 
 
@@ -64,7 +64,7 @@ braker.pl \
    --cores specifies number of cores
    --workingdir path to output directory
 
-Braker produces a probabilities file and uses this to predict the gene regions in the genom. It also produces a file called gene mark.gtf that contains all of the genes in the genome. 
+Braker produces a probabilities file and uses this to predict the gene regions in the genome. It also produces a file called genemark.gtf that contains all of the predicted genes.
 
 ## Functional Annotation Eggnogmapper
 
