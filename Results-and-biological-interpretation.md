@@ -41,7 +41,7 @@ The volcano plots showed an amount of genes that were significantly up or down r
 
 ## PCA
 
-A dimensionality reduction in form of a PCA was done to reduce the genes to two principal components in order to be able to plot all samples in a 2d space showing their closeness to each other based on gene counts. 
+A dimensionality reduction in form of a PCA was done to reduce the genes to two principal components in order to be able to plot all samples in a 2d space showing their closeness to each other based on gene counts. For the plot the first two principal components that capture the most variance are plotted against each other. The tissues are differentiated by color and the cultivars by shape. The axes also display the amount of variance captured by both PCA components. 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/20e185e6-f928-43cf-bccb-39370d363d22)
 _PCA plot for all samples_
