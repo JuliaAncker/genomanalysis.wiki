@@ -41,7 +41,7 @@ The output from this command was a sam file for each sample mapped to the genome
 
 ## Annotation BRAKER
 
-The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped RNA seq samples from STAR. 
+The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped RNA seq samples from STAR. Braker is a annotation pipeline that combins GENEMARK_ET and AUGUST to annotate novel genomes. 
 
 **Command** 
 
