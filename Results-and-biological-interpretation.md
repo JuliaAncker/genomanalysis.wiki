@@ -7,26 +7,37 @@ For both the comparison of cultivar and tissues the same cut of value were set d
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/1432813f-13ce-4b85-b474-533ac4d01edf)
 
-This figure shows the volcano plot of the down and up regulated genes when comparing the Monthong cultivar against the Musang King cultivar.
+_This figure shows the volcano plot of the down and up regulated genes when comparing the Monthong cultivar against the Musang King cultivar_
+
 
 ### Comparing tissue 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/ac0545ee-8903-4d6a-9583-150a7910cce1)
 
-This figure shows the volcano plot of the down and up regulated genes when comparing the root, stem and leaf tissue against the aril  tissue.
+_This figure shows the volcano plot of the down and up regulated genes when comparing the root, stem and leaf tissue against the aril  tissue._
+
+### Discussion
+
+When comparing the two volcano plots it can be seen that the genes when comparing the cultivars are more compacted in the area were the log2 fold change value is between -1 and 1, meaning that there is not much difference in expression in these genes. Most genes that do have a larger difference in expression does have a  p - value higher than 0.05 and can therefor be considered not statistically significant. When looking at the volcano plot for the comparison of tissue there is a lot more genes that are shown to be significantly up and down regulated. It would be resonable that the comparison between tissue from the same cultivar would show a greater difference in gene expression than comparison between two cultivars from the same tissue as leaf and fruit are much more different than two fruits from different cultivars. 
 
 ## Heatmap 
 
-For the heatmap the most significant genes were chosen, and the counts for each sample for that gene was shown as a color. 
+For the heatmap the most significant genes were chosen, this was done by raising the cut of values for both the p-value and the log2fold change value. The new value differed between the two comparison. The heath map shows the normalized gene counts for each sample for the most significant genes. The gene counts are represented by color. 
 
 ### Comparing Cultivars 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/e76abe0e-ec78-40c3-9a80-654cd2d6bc0d)
-
+_Figure showing the heath map of normalized gene counts when comparing cultivars_
 
 ### Comparing tissue
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9154bbc8-7e06-4a52-8dfb-37d5ede1abb4)
+_Figure showing the heath map of normalized gene counts when comparing tissues_
+
+
+### Discussion
+
+The volcano plots showed an amount of genes that were significantly up or down regulated. The heath map instead shows the amount of counts for the most differentialy expressed genes and the counts for each sample. Here it differences between samples from the same type can be seen. Sample SR.. and sample SR.. are both from Musang King and Aril tissue but still have a big difference in counts. It can all be seen that root and leaf are closer than stem. 
 
 ## PCA
 
@@ -37,9 +48,10 @@ The PCA was done as a dimensionality reduction to be able to compare all 8 sampl
 As can be seen from the plot the first principal component seperate the cultivars and the second separate the tissue. One aril sample is far away from the other on both axes and one sample Musang King sample is far away from the others in the PCA 1 component. Two samples are from both aril tissue and the Musang King cultivar and should therefor reasonbly be close together in the PCA plot but are far away. This could be explained by the fact that the differential expression and counts are based on rna seq which changes all time as the fruit expresses new rna continuously, unlike DNA that stays the same. These results could therefor be a results of the samples being taken at different times or from different fruits and the the fruits therefor expressing different amounts of the genes at that point in the day. 
 
 
-## Results for significant genes. 
+## Functional annotation results
 
 ### Comparing tissue in Musang King
+
 | Gene Name | COG        | Function                                                                 | log2FoldChange | padj                |
 | --------- | ---------- | -----------------------------------------------------------------------  | -------------- | ------------------- |
 | 121       | KOG2190@1  | Transcription                                                          | -6.546         | 7.797e-08           |
@@ -71,6 +83,6 @@ Table 1 shows the most significant genes when comparing samples with only aril t
 | 1160      | KOG2460@1  | Translation, ribosomal structure and biogenesis                                    | 4.618           | 0.00366             |
 | 2504      | 2CFN3@1    | Function unknown                                                                            | 3.73            | 0.012               |
 
-Discussion
+### Discussion
 
 Table 1 and  show the most up and down regulated as well as the most statistically significant genes along with their p value, and log2 fold change value as well as their function from the functional annotation done with eggnog mapper. Eggnogmapper finds many potential functions for the genes along with percentage for each function as we know from the article that the smell is somewhat sulfur like a hypothesis could therefor be to look for sulfur related function in the gene. Out of all these 20 genes it was only one that had a sulfur related function which was gene 225, and it was involved in sulfur compound metabolic processes. This gene was down regulated in the Monthong cultivar compared with the Musang King cultivar with a log2fold change value of -10.717 and had a p-value of 9.257e-21 indicating that it is a very low statistical chance that the high down regulation would have occurred by chance. Musang King is a cultivar were the fruit has the strong sulfur smell were as Monthong is a smell less cultivar, and seeing this large downregulation along with a low p-value could indicate that this gene could be involved in the the cause of the smell. This gene did not show upp as a significant gene when comparing the different tissues in the Musang King cultivar but for further analysis of this gene the log2fold change and p-value was examined. Gene 2251 had a log2fold change value of -0.567 and a p-value of 0.851. For the tissues stem root and leaf were compared against aril tissue. One could expect that the f genes responsible for the smell of the fruit are down regulated in the smell less cultivar compared to the cultivar that smells those genes would also be down regulated in the root stem and leaf tissues compared to the aril tissue as the aril tissue is the one with the smell. The gene 2251 is down regulated in the leaf root and stem tissues compared to the aril tissue but the down regulation is very low and the p -value is very high meaning that it is very likely to fin these results by random. Therefor no significant conclusions can be made analyzing the gene in the different tissues. 
