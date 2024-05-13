@@ -40,37 +40,12 @@ The result matrix was used to create a volcano plot and a heath map for both com
 
 ## Volcano plot
 
-For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1 meaning that the gene expression had to be double of half in comparison to be considered signinfant. So all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. 
-
-### Comparing Cultivars
-
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/1432813f-13ce-4b85-b474-533ac4d01edf)
-
-This figure shows the volcano plot of the down and up regulated genes when comparing the Monthong cultivar against the Musang King cultivar.
-
-### Comparing tissue 
-
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/ac0545ee-8903-4d6a-9583-150a7910cce1)
-
-This figure shows the volcano plot of the down and up regulated genes when comparing the root, stem and leaf tissue against the aril  tissue.
+For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1 meaning that the gene expression had to be double of half in comparison to be considered signinfant. So all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. See Results and biological interpretation for the plots. 
 
 ## Heatmap 
 
-For the heatmap the most significant genes were chosen, and the counts for each sample for that gene was shown as a color. 
-
-### Comparing Cultivars 
-
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/e76abe0e-ec78-40c3-9a80-654cd2d6bc0d)
-
-
-### Comparing tissue
-
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/9154bbc8-7e06-4a52-8dfb-37d5ede1abb4)
+Heathmaps were produced for both comparisons by finding the most significant genes. For this the thresholds for p-value and log2fold change was increased until an appropriate amount of genes could be selected. For each gene the the normalized counts of each gene for each sample in the comparison was calculated and plotted. See Results and biological interpretation for the heat maps.  
 
 ## PCA
 
-The PCA was done as a dimensionality reduction to be able to compare all 8 samples and see which are closest to each other in gene expression. As the annotation predicted around 4000 genes it would be difficult to visualize which samples are closest to each other. By doing a PCA the counts for each gene is transformed into 8 principal components with new values that captures the variance of the original dataset. For the plot the first two principal components that capture the most variance are plotted against each other. The tissues are differentiated by color and the cultivars by shape. The axes also display the amount of variance captured by both PCA components. 
-
-![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/20e185e6-f928-43cf-bccb-39370d363d22)
-
-As can be seen from the plot the first principal component seperate the cultivars and the second separate the tissue. One aril sample is far away from the other on both axes and one sample Musang King sample is far away from the others in the PCA 1 component. Two samples are from both aril tissue and the Musang King cultivar and should therefor reasonbly be close together in the PCA plot but are far away. This could be explained by the fact that the differential expression and counts are based on rna seq which changes all time as the fruit expresses new rna continuously, unlike DNA that stays the same. These results could therefor be a results of the samples being taken at different times or from different fruits and the the fruits therefor expressing different amounts of the genes at that point in the day. 
+The PCA was done as a dimensionality reduction to be able to compare all 8 samples and see which are closest to each other in gene expression. As the annotation predicted around 4000 genes it would be difficult to visualize which samples are closest to each other. By doing a PCA the counts for each gene is transformed into 8 principal components with new values that captures the variance of the original dataset. For the plot the first two principal components that capture the most variance are plotted against each other. The tissues are differentiated by color and the cultivars by shape. The axes also display the amount of variance captured by both PCA components. See Results and biological interpretation for the PCA plot.
