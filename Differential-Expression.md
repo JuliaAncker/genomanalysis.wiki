@@ -18,7 +18,7 @@ The output from htseq is a text files with the gene counts for each sample.
 
 ## Differential expression Deseq
 
-The differential expression was run twice using Deseq2. The first time it was run with only the samples with aril tissue and the design was specified as cultivar to compare the gene expression in the Musang King and Monthong cultivars. The second time it was run with only the Musang King samples comparing tissue to compare the gene expression in the root, leaf, stem and aril tissue. The differential expression finds genes that up and down regulated by calculating the log2 fold changes when comparing the gene counts from the different files. It also calculates a p-value that is used for statistical importance. This means how likely is it that it this difference in expression will be found randomly. When comparing the cultivars the Monthong cultivar was compared against the Musang King cultivar and when comparing the tissue the root, stem and leaf tissues were compared against the aril tissue.  
+The differential expression was run twice using Deseq2. The first time it was run with only the samples with aril tissue and the design was specified as cultivar to compare the gene expression in the Musang King and Monthong cultivars. The second time it was run with only the Musang King samples comparing tissue to compare the gene expression in the root, leaf, stem and aril tissue. When comparing the cultivars the Monthong cultivar was compared against the Musang King cultivar and when comparing the tissue the root, stem and leaf tissues were compared against the aril tissue.  The differential expression finds genes that up and down regulated by calculating the log2 fold changes when comparing the gene counts from the different files. The log2 fold change value calculated by dividing the expression (in this case the counts) of the one sample with the expression of an other sample and then taking the logarithmic (log2) value of that to get an easier scale to compare. In this case the log2 fold change for each gene was calculated first by dividing the expression in the Monthong Samples with the expression in the Musang King samples and then by dividing the expression in the root leaf and stem samples with the expression in the aril samples. It also calculates a p-value that is used for statistical importance. This means how likely is it that it this difference in expression will be found randomly.
 
 **Command 1 comparing cultivars**
 
@@ -36,11 +36,11 @@ dds <- DESeqDataSetFromMatrix(countData = count_matrix,
 dds <- DESeq(dds)
 res <- results(dds)
 
-The differential expression finds genes that up and down regulated between the two cultivarsThe result matrix was used to create volcano plot and heath map for both comparisons. 
+The result matrix was used to create a volcano plot and a heath map for both comparisons as well as a PCA plot for all samples see biological interpretation for the plots. 
 
-## Volcano plon
+## Volcano plot
 
-For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1. This means that all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. 
+For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1 meaning that the gene expression had to be double of half in comparison to be considered signinfant. So all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. 
 
 ### Comparing Cultivars
 
