@@ -25,23 +25,21 @@ For the mapping of the RNA seq data the STAR index file was used as well as all 
 
 **Command**
 
-star --runThreadN 8 --genomeDir $path_index --readFilesCommand zcat --readFilesIn "$forward_file" "$reverse_file" --outSAMstrandField intronMotif --outFileNamePrefix $output_dir/$file_name
+star --runThreadN 8 --genomeDir $path_index --readFilesCommand zcat --readFilesIn "$forward_file" "$reverse_file"  --outFileNamePrefix $output_dir/$file_name
 
 **Flags**
 
---runThreadN 
---genomeDir
---readFilesCommand specifies that the files were needs to be unzipped before using
---readFilesIn specifies forward and reverse read files
---outSAMstandField
---intronMotif
---outFileNamePrefix specifies output directory and prefix of output file. 
+--runThreadN, specifies number of threads 
+--genomeDir, specifies path to genome index
+--readFilesCommand, specifies that the files were needs to be unzipped before using
+--readFilesIn, specifies forward and reverse read files
+--outFileNamePrefix, specifies output directory and prefix of output file. 
 
 The output from this command was a sam file for each sample mapped to the genome. As sam files take up a lot of storage the sam file ws then compressed into bamfiles using samtools. 
 
 ## Annotation BRAKER
 
-The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped RNA seq samples from STAR. Braker is a annotation pipeline that combins GENEMARK_ET and AUGUST to annotate novel genomes. 
+The genome was annotated to find the coding sequences using Braker version 2.1.1. It was run using the masked genome assembly as well as all the mapped RNA seq samples from STAR. Braker is a annotation pipeline that combins GeneMark_ET and AUGUST to annotate novel genomes. 
 
 **Command** 
 
@@ -51,18 +49,18 @@ braker.pl \
    --species=your_species \
    --softmasking \
    --useexisting \
-   --cores=8	\
+   --cores= (\
    --workingdir=${OUT_DIR}
 
 **Flags**
 
-   --genome specifies the path to the genome
-   --bam specifies the path to all mapped rna seqs
-   --species specifies the species
-   --softmasking specifies that the genome is masked
-   --useexisting specifies that we use existing species (?)
-   --cores specifies number of cores
-   --workingdir path to output directory
+   --genome, specifies the path to the genome \
+   --bam, specifies the path to all mapped rna seqs \
+   --species, sets the species name for the gene prediction \
+   --softmasking, specifies that the genome is masked \
+   --useexisting, specifies to use already existing Genemark-ET/Augustus files if they are already in the working directory \
+   --cores, specifies number of cores \ 
+   --workingdir, path to output directory \
 
 Braker produces a probabilities file and uses this to predict the gene regions in the genome. It also produces a file called genemark.gtf that contains all of the predicted genes.
 
@@ -72,11 +70,10 @@ Eggnogmapper is used to perform a functional annotation on the genome. The annot
 
 **Command**
 gffread $genemark -g $ref_genome -y ${output_dir}/predicted_proteins.faa
-emapper.py -i ${output_dir}/predicted_proteins.faa -o ${output_dir}/emapper1 --override
+emapper.py -i ${output_dir}/predicted_proteins.faa -o ${output_dir}/emapper1 
 
 **Flags
 -I path to input
 -o path to output directory
--- override 
 
 Eggnogmapper produces a file with a list of all genes as well as there K0 ids, GO ids, COG ids as well as the eggnog mapper ids. 
