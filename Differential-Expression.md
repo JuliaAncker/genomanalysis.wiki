@@ -36,15 +36,3 @@ dds <- DESeq(dds)
 res <- results(dds)
 
 The result matrix (res) was used to create a volcano plot and a heath map for both comparisons and were also used to choose the most significant genes for functional annotation. 
-
-## Volcano plot
-
-For both the comparison of cultivar and tissues the same threshold value were set to define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The threshold value for the p-value was set to below 0.05, and the threshold for the log2 fold changes was set to 1 meaning that the gene expression had to be double or half in comparison to be considered significant. So all genes that had a log2 fold change value higher than 1 and a p-value below 0.05 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.05 were significantly down-regulated. See Results and biological interpretation for the plots. 
-
-## Heatmap 
-
-Heathmaps were produced for both comparisons by finding the most significant genes. For this the thresholds for p-value and log2fold change was increased until an appropriate amount of genes could be selected. For the cultivar comparison the p-value and log2fold threshold were kept the same as in the volcano plot as not so many significant regulated genes were found. For the tissue comparison many more significantly regulated genes were found by the volcano plot and the p-value threshold was set to For each gene the the normalized counts of each gene for each sample in the comparison was calculated and plotted. See Results and biological interpretation for the heat maps.  
-
-## PCA
-
-The PCA was done as a dimensionality reduction to be able to compare all 8 samples and see which are closest to each other in gene expression. As the annotation predicted around 4000 genes it would be difficult to visualize which samples are closest to each other. By doing a PCA the counts for each gene is transformed into 8 principal components with new values that captures the variance of the original dataset. The dataset can then be plotted in 2d using the first two principal components. See Results and biological interpretation for the PCA plot.
