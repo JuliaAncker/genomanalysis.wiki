@@ -6,7 +6,13 @@ The RNA ses samples produced by illumina had already been trimmed prior to this 
 
 **Command**
 
-trimmmomatic 
+trimmomatic PE \
+    $input_forward $input_reverse\
+    ${output}/02_forward_paired_output.fastq.gz ${output}/02_forward_unpaired_output.fastq.gz \
+    ${output}/02_reverse_paired_output.fastq.gz ${output}/02_reverse_unpaired_output.fastq.gz \
+    ILLUMINACLIP:adapters/TruSeq2-PE.fa:2:30:10 \
+    LEADING:3 TRAILING:3 \
+    SLIDINGWINDOW:4:15 MINLEN:36
 
 **Flags**
 
@@ -20,19 +26,20 @@ FastQC is used to quality controll a fasta file with a sequence read. FastQC was
 
 **Command**
 
+fastqc $input -o $output
+
 **Flags**
 
 
-### Result of Quality Controll before trimmomatic
+**### Result of Quality Controll before trimmomatic**
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/32145463-2b56-40a0-ba54-e9cf579942af)
 
-
-### Result of Quality Controll after trimmomatic
+**Result of Quality Controll after trimmomatic**
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/3d9bdb0b-9baf-495a-a251-d43783ba416b)
 
-
+The images show some improvement to the quality of the reads after trimming.
 ## RNA STAR mapping
 
 The first step of the annotation process was to map the all of the rna seq reads from every sample individually to the genome assembly. This was done with STAR version 2.7.11. 
