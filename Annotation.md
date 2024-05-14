@@ -1,8 +1,8 @@
-In the previous part of this project the raw data from long and short reads of the durian fruit genome was assembled into a complete genome. In this part an annotation will be performed to find the coding sequences of the genome and then also a functional annotation to find the function of those genes. For this part the genome assembly will be used as well as the RNA seq reads that have been collected in 8 different samples from two cultivars (Musang King and Monthong) and 4 different tissues (aril, root, leaf and stem). See the Meta data to see which samples are from which cultivar and which tissue. The dna read samples for the assembly were taken from the cultivar Musang King and the tissues were fruit stalk. 
+In the previous part of this project the raw data from long and short reads of the durian fruit genome was assembled into a complete genome. In this part an annotation will be done to find the coding sequences of the genome and then also a functional annotation to find the function of those genes. For this part the masked genome assembly will be used as well as the RNA seq reads that have been collected from 8 different samples from two cultivars (Musang King and Monthong) and 4 different tissues (aril, root, leaf and stem). See the Meta data to see which samples are from which cultivar and which tissue. The dna read samples for the assembly were taken from the cultivar Musang King and the tissues were fruit stalk. 
 
 ## RNA trimming - trimmomatic 
 
-The RNA ses samples produced by illumina had already been trimmed prior to this project and for the RNA mapping the pre trimmed sequences were used. To understand the process one untrimmed sample was trimmed and quality controlled before and after. Trimming of short reads from illumina is important as they often decline in quality towards the end of the read. This is mostly due to the illumina primers that are attached during PCA and used as adapters. By trimming the ends of the reads the quality and accuracy will increase. This was done using trimmomatic version and and had one untrimmed RNA seq sample as input. The untrimmed sample was quality controlled before and after trimming using FastQC.
+The RNA seq samples produced by illumina had already been trimmed prior to this project and for the RNA mapping the trimmed sequences were used. To understand the process one untrimmed sample was trimmed and quality controlled before and after. Trimming of short reads from illumina is important as they often decline in quality towards the end of the read. This is mostly due to the illumina primers that are attached during PCA and used as adapters. By trimming the ends of the reads the quality and accuracy will increase. This was done using trimmomatic version 0.39 and with one untrimmed RNA seq sample as input, forward and reverse read. The untrimmed sample was quality controlled before and after trimming using FastQC. 
 
 **Command**
 
@@ -16,7 +16,11 @@ trimmomatic PE \
 
 **Flags**
 
--
+-ILLUMINACLIP, specifies the path to the illumina adapter fasta sequences, which are already in trimmomatic. \
+-LEADING, specifies quality threshold value for the start of the read
+-TRAILING, specifies quality threshold value for the end of the read
+-SLIDINGWINDOW, specifies to preform sliding window trimming approach.It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold
+-MINLEN, specifies a minimum length for the read, all reads below are dropped. 
 
 Trimmomatic produced a trimmed version of the RNA seq sample that was used for quality controll. 
 
@@ -38,6 +42,8 @@ fastqc $input -o $output
 **Result of Quality Controll after trimmomatic**
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/3d9bdb0b-9baf-495a-a251-d43783ba416b)
+
+From these two quality controls it can be seen that the quality of the read increased when after trimming but not drastically. Almost all bases even the ones on the end of the read were on the green level even before the trimming. What is shown in the plot is a box plot of the quality values for the base in a specific position across all reads. So after the trimming  the majority of the quality values were the same for the reads, but the reads with the worst quality towards the ends had been trimmed and all values were on the green. This could of course be improved more by raising the leading and trailing threshold values of trimmomatic if the results were not good enough.  
 
 The images show some improvement to the quality of the reads after trimming.
 ## RNA STAR mapping
