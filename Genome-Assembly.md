@@ -8,7 +8,9 @@ fastqc /home/juliaa/genomanalys/Data/Preprocessed_data/trimmed_data/WGS_samples_
 
 No additional flags were added. 
 
-Result of quality controll.
+**Result of quality control**
+
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/6bf3dfbb-f95d-4383-a0c4-f4c17e5c6734)
 
 As can be seen from the image the quality of the illumina short reads were very high. For short reads the quality of the read often drops of towards the end as .... As mentioned earlier these reads were trimmed before the start of this project and the quality was therefor very high. 
 
