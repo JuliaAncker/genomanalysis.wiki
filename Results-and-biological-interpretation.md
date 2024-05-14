@@ -1,7 +1,8 @@
 
 ## Volcano plot
 
-For both the comparison of cultivar and tissues the same cut of value were set define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The cut of value for the p-value was set to above 0.5, and the cut of for the log2 fold changes was set to 1 meaning that the gene expression had to be double of half in comparison to be considered signinfant. So all genes that had a log2 fold change value higher than 1 and a p-value above 0.5 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.5 were significantly down-regulated. 
+For both the comparison of cultivar and tissues the same threshold value were set to define the significant genes for the volcano plot. Which means genes that have a large difference in expression as well as a high p-value meaning that they are statistically important. The threshold value for the p-value was set to below 0.05, and the threshold for the log2 fold changes was set to 1 meaning that the gene expression had to be double or half in comparison to be considered significant. So all genes that had a log2 fold change value higher than 1 and a p-value below 0.05 were significantly up-regulated and all genes that had a log2 fold change value lower than -1 and a p-value above 0.05 were significantly down-regulated. See Results and biological interpretation for the plots. 
+
 
 ### Comparing Cultivars
 
@@ -22,7 +23,7 @@ When comparing the two volcano plots it can be seen that the genes when comparin
 
 ## Heatmap 
 
-For the heatmap the most significant genes were chosen, this was done by raising the cut of values for both the p-value and the log2fold change value. The new value differed between the two comparison. The heath map shows the normalized gene counts for each sample for the most significant genes. The gene counts are represented by color. 
+Heathmaps were produced for both comparisons by finding the most significant genes. For this the thresholds for p-value and log2fold change was increased until an appropriate amount of genes could be selected. For the cultivar comparison the p-value and log2fold threshold were kept the same as in the volcano plot as not so many significant regulated genes were found. For the tissue comparison many more significantly regulated genes were found by the volcano plot and the p-value threshold was set to 0.0000001 and the log2fold threshold was set to 6. For each gene the the normalized counts of each gene for each sample in the comparison was calculated and plotted. See Results and biological interpretation for the heat maps.  
 
 ### Comparing Cultivars 
 
@@ -40,8 +41,7 @@ _Figure showing the heath map of normalized gene counts when comparing tissues_
 The volcano plots showed an amount of genes that were significantly up or down regulated. The heath map instead shows the amount of counts for the most differentialy expressed genes and the counts for each sample. Here it differences between samples from the same type can be seen. Sample SR.. and sample SR.. are both from Musang King and Aril tissue but still have a big difference in counts. It can all be seen that root and leaf are closer than stem. 
 
 ## PCA
-
-A dimensionality reduction in form of a PCA was done to reduce the genes to two principal components in order to be able to plot all samples in a 2d space showing their closeness to each other based on gene counts. For the plot the first two principal components that capture the most variance are plotted against each other. The tissues are differentiated by color and the cultivars by shape. The axes also display the amount of variance captured by both PCA components. 
+The PCA was done as a dimensionality reduction to reduce the gene counts to two principal components in order to be able to plot all 8 samples in a 2d space showing their closeness to each other based on gene expression. As the annotation predicted around 4000 genes it would be difficult to visualize which samples are closest to each other. By doing a PCA the counts for each gene is transformed into 8 principal components with new values that captures the variance of the original dataset. For the plot the first two principal components that capture the most variance are plotted against each other. The tissues are differentiated by color and the cultivars by shape. The axes also display the amount of variance captured by both PCA components. 
 
 ![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/20e185e6-f928-43cf-bccb-39370d363d22)
 _PCA plot for all samples_
