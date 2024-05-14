@@ -62,7 +62,7 @@ braker.pl \
    --cores, specifies number of cores \ 
    --workingdir, path to output directory \
 
-Braker produces a probabilities file and uses this to predict the gene regions in the genome. It also produces a file called genemark.gtf that contains all of the predicted genes.
+The annotation with braker found 3949 genes in the genome assembly. From barker a genemark.gtf file was produced that was used for further analysis. 
 
 ## Functional Annotation Eggnogmapper
 
