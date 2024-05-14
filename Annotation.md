@@ -25,7 +25,12 @@ FastQC is used to quality controll a fasta file with a sequence read. FastQC was
 
 ### Result of Quality Controll before trimmomatic
 
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/32145463-2b56-40a0-ba54-e9cf579942af)
+
+
 ### Result of Quality Controll after trimmomatic
+
+![image](https://github.com/JuliaAncker/genomanalysis/assets/115481324/3d9bdb0b-9baf-495a-a251-d43783ba416b)
 
 
 ## RNA STAR mapping
