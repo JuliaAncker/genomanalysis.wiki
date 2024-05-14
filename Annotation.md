@@ -1,5 +1,33 @@
 In the previous part of this project the raw data from long and short reads of the durian fruit genome was assembled into a complete genome. In this part an annotation will be performed to find the coding sequences of the genome and then also a functional annotation to find the function of those genes. For this part the genome assembly will be used as well as the RNA seq reads that have been collected in 8 different samples from two cultivars (Musang King and Monthong) and 4 different tissues (aril, root, leaf and stem). See the Meta data to see which samples are from which cultivar and which tissue. The dna read samples for the assembly were taken from the cultivar Musang King and the tissues were fruit stalk. 
 
+## RNA trimming - trimmomatic 
+
+The RNA ses samples produced by illumina had already been trimmed prior to this project and for the RNA mapping the pre trimmed sequences were used. To understand the process one untrimmed sample was trimmed and quality controlled before and after. Trimming of short reads from illumina is important as they often decline in quality towards the end of the read. This is mostly due to the illumina primers that are attached during PCA and used as adapters. By trimming the ends of the reads the quality and accuracy will increase. This was done using trimmomatic version and and had one untrimmed RNA seq sample as input. The untrimmed sample was quality controlled before and after trimming using FastQC.
+
+**Command**
+
+trimmmomatic 
+
+**Flags**
+
+-
+
+Trimmomatic produced a trimmed version of the RNA seq sample that was used for quality controll. 
+
+## RNA ses quality controll - FastQC
+
+FastQC is used to quality controll a fasta file with a sequence read. FastQC was performed twice, first on a untrimmed RNA seq sample and then again on the same sample after it had been trimmed with trimmomatic. 
+
+**Command**
+
+**Flags**
+
+
+### Result of Quality Controll before trimmomatic
+
+### Result of Quality Controll after trimmomatic
+
+
 ## RNA STAR mapping
 
 The first step of the annotation process was to map the all of the rna seq reads from every sample individually to the genome assembly. This was done with STAR version 2.7.11. 
