@@ -8,7 +8,7 @@ For short reads the quality of the read often decline towards the end of the rea
 
 fastqc /home/juliaa/genomanalys/Data/Preprocessed_data/trimmed_data/WGS_samples_trimmed/SRR6058604_scaffold_10.2P.fastq.gz -o /home/juliaa/genomanalys/Data/Preprocessed_data/quality_checked
 
-*Flags**
+**Flags**
 
 -o, specifies output directory.
 
